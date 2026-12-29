@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "options-iron-condor-payoff-lab"
+version = "0.1.0"
+description = "Zero-dependency multi-leg options strategy lab (Iron Condor, Vertical Spread, Strangle, Butterfly): BSM T+0 & expiration payoffs, portfolio net Greeks, breakevens, POP & warm SVG diagrams."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Kai Teng (TurkeyKai)"}]
+dependencies = []
+
+[project.scripts]
+options-payoff = "options_payoff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
