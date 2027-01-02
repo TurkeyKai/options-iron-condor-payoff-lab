@@ -8,7 +8,12 @@ from pathlib import Path
 from .engine import StrategyAnalysis
 
 
-def render_payoff_report_html(ana: StrategyAnalysis, output_path: str | Path | None = None) -> str:
+def render_payoff_report_html(
+    ana: StrategyAnalysis,
+    output_path: str | Path | None = None,
+    briefing: str | None = None,
+    used_lm_studio: bool = False,
+) -> str:
     """Render warm editorial HTML with Expiration vs Mid-Life T+0 SVG Payoff Diagram."""
     w, h = 860, 230
     pl, pr, pt, pb = 62, 24, 28, 30
@@ -43,6 +48,11 @@ def render_payoff_report_html(ana: StrategyAnalysis, output_path: str | Path | N
         "</svg>"
     )
 
+    brief_card = ""
+    if briefing:
+        src = "Local LM Studio Live" if used_lm_studio else "Offline Deterministic Fallback"
+        brief_card = f'<div class="card"><h2 style="margin:0 0 8px;font-size:16px;color:#7c2d12">Options Strategy Desk Memo ({src})</h2><pre style="white-space:pre-wrap;font-family:inherit;margin:0;font-size:13px;">{briefing}</pre></div>'
+
     be_str = ", ".join(f"${b:,.2f}" for b in ana.breakevens) or "N/A"
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,6 +79,7 @@ h1{{margin:0 0 6px;color:#7c2d12;font-size:26px}}.sub{{color:#785a46;font-size:1
   </div>
 </div>
 <div class="card">{svg}</div>
+{brief_card}
 </div></body></html>"""
 
     if output_path is not None:
